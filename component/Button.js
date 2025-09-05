@@ -1,18 +1,23 @@
 "use client";
-
+import { signIn, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
-const Button = ({ link }) => {
+export default function Button({ text, onClick }) {
   const router = useRouter();
+  const handleClick = async () => {
+    if (onClick === "signIn") {
+      await signIn();
+    } else if (onClick === "signOut") {
+      await signOut();
+      window.location.href = "/";
+    }else if (onClick === "signUp") {
+      router.push('/register')
+    }
+  };
+
   return (
-    <button className="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full"
-      onClick={() => {
-        router.push("/detail/" + link);
-      }}
-    >
-      View
+    <button onClick={handleClick} className="px-3 py-3 font-medium rounded-lg shadow-sm">
+      {text}
     </button>
   );
-};
-
-export default Button;
+}

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, useRef } from "react";
 
 const Write = () => {
@@ -12,10 +13,10 @@ const Write = () => {
   const handleContent = (e) => {
     setContent(e.target.value);
   };
-  const refCheck=()=>{
+  const refCheck = () => {
     focusTitle();
     focusContent();
-  }
+  };
   const focusTitle = () => {
     titleRef.current.focus();
   };
@@ -44,7 +45,10 @@ const Write = () => {
               <textarea id="content" name="content" value={content} ref={contentRef} onChange={handleContent} rows="6" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors resize-none" placeholder="내용을 입력하세요" />
             </div>
 
-            <div className="flex justify-end">
+            <div className="flex justify-center gap-3">
+              <Link href="/list" className="px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
+                목록
+              </Link>
               <button type="submit" onClick={refCheck} className="px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
                 작성 완료
               </button>
